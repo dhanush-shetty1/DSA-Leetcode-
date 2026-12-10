@@ -7,21 +7,24 @@
 class Solution:
     def maxPathSum(self, root: TreeNode | None) -> int:
         ans=float('-inf')
-        def tsum(node):
-            nonlocal ans
 
+        def check(node):
+            nonlocal ans
             if node is None:
                 return 0
 
-            l=tsum(node.left)
-            if l<0:
-                l=0
-            r=tsum(node.right)
-            if r<0:
-                r=0
-            ans=max(ans,node.val+l+r)
-            return node.val + max(l,r)
+            lh=check(node.left)
+            if lh<0:
+                lh=0
+            
+            rh=check(node.right)
+            if rh<0:
+                rh=0
+            
+            ans=max(ans,node.val+lh+rh)
+
+            return node.val+max(lh,rh)
         
-        tsum(root)
+        check(root)
         return ans
         
