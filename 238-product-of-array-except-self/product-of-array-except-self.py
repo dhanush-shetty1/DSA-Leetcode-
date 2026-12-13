@@ -1,16 +1,17 @@
 class Solution:
     def productExceptSelf(self, nums: List[int]) -> List[int]:
+        zero=0
+        prod=1
         n=len(nums)
-        ans=[1]*n
 
-        for i in range(1,n):
-            ans[i]=ans[i-1]*nums[i-1]
+        for num in nums:
+            if num!=0: prod*=num
+            else: zero+=1
         
-        rp=1
 
-        for i in range(n-1,-1,-1):
-            ans[i]=rp*ans[i]
-            rp=rp*nums[i]
-        
-        return ans
-        
+        if zero>1: return [0 for _ in range(n)]
+
+        if zero==0:
+            return [prod//v for v in nums]
+        else:
+            return [0 if v!=0 else prod for v in nums]
