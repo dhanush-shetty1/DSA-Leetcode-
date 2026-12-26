@@ -7,5 +7,5 @@ class Solution:
                 ans.remove(bulb)
             else:
                 ans.append(bulb)
-        ans.sort()
-        return ans
+        
+        return sorted(ans)
