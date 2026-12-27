@@ -1,10 +1,9 @@
 class Solution:
     def floodFill(self, image: list[list[int]], sr: int, sc: int, color: int) -> list[list[int]]:
-        if image[sr][sc]==color:
-            return image
         rows=len(image)
         columns=len(image[0])
         grid=deepcopy(image)
+        reference=image[sr][sc]
         grid[sr][sc]=color
         q=deque()
         q.append((sr,sc))
@@ -16,11 +15,11 @@ class Solution:
                 for dr,dc in directions:
                     nr=r+dr
                     nc=c+dc
-
-                    if 0<=nr<rows and 0<=nc<columns:
-                        if grid[nr][nc]==image[sr][sc]:
-                            grid[nr][nc]=color
-                            q.append((nr,nc))
+                    if nr==rows or nr<0 or nc==columns or nc<0 or reference==color:
+                        continue
+                    if grid[nr][nc]==reference:
+                        grid[nr][nc]=color
+                        q.append((nr,nc))
         
         return grid
 
