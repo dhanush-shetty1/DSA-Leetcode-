@@ -1,14 +1,8 @@
 class Solution:
     def findCenter(self, edges: list[list[int]]) -> int:
-        adj=[[] for _ in range(len(edges)+2)]
-
-        for u,v in edges:
-            adj[u].append(v)
-            adj[v].append(u)
-        n=len(adj)
+        if edges[0][0]==edges[1][0] or edges[0][0]==edges[1][1]:
+            return edges[0][0]
         
-        for i in range(len(adj)):
-            if len(adj[i])==len(adj)-2:
-                return i
+        return edges[0][1]
         
         
